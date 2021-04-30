@@ -29,6 +29,23 @@ passkey: [passkey]
 
 If the passkey is authorized, the request content will be added to the messages and sent to all linked chats.
 
+
+```
+PUT /file_link
+passkey: [passkey]
+
+[Link to image/file]
+```
+
+If the passkey is authorized, the request content will be added to the messages and sent to all linked chats as a file.
+
+```
+GET /users
+passkey: [passkey]
+```
+
+If the passkey is authorized, it will return a JSON formatted list of lists containing Online Users and their Unique Identifying Integers
+
 ```
 GET /user
 passkey: [passkey]
