@@ -44,7 +44,7 @@ GET /users
 passkey: [passkey]
 ```
 
-If the passkey is authorized, it will return a JSON formatted list of lists containing Online Users and their Unique Identifying Integers
+If the passkey is authorized, it will return a JSON formatted list of lists containing Online Users and their Unique Identifying Integers. Each list has the name of the user, and their UII in that order.
 
 ```
 GET /user
