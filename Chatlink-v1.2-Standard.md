@@ -123,8 +123,10 @@ Each message being received from the server will have the exact same format as a
 
 ## Disconnecting
 To disconnect nicely, send this to the server:
+```JSON
 {
 "type":"disconnect",
 "content": {}
 }
+```
 
