@@ -92,7 +92,7 @@ If the server declines the passkey, it will close the connection, if the passkey
 "type":"connection_accept",
 "content": {
     "messages": [
-        {"message_type":"text", "sender":"sender_name", "sender_id":"sender_id", "content":"Hello, World!"}]
+        {"message_type":"text", "sender":"sender_name", "sender_id":"sender_id", "channel_id":0001, "content":"Hello, World!"}]
 }
 }
 ```
