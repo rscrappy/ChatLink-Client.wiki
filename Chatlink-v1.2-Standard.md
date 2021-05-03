@@ -106,7 +106,7 @@ To send a message, simply send a JSON object to the server in the following form
     "message_type":"(message type)",
     "sender":"(sender name)",
     "sender_id":"(sender id)",
-    "channel_id":"(channel id)
+    "channel_id":"(channel id)",
     "content": "(message content)"
 }
 }
