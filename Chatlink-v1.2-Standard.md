@@ -10,7 +10,7 @@ if the channel is optionally specified, it will return the json for that specifi
 
 Servers usually handle a limit of 60 of these requests per minute.
 
-The JSON will be formatted as a list of lists, each list within the list represents a message, it starts with the author name, followed by the origination of the message represented by an integer, and finally the message content. The message content may contain pre-parsed HTML script to display such things as images.
+The JSON will be formatted as a list of lists, each list within the list represents a message, it starts with the author name, followed by the origination of the message represented by an integer, the message content, and finally the type of message, either `file_link` or `text`. The message content may contain pre-parsed HTML script to display such things as images.
 
 ```
 GET /messages
