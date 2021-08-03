@@ -4,7 +4,7 @@ GET /server_info
 ```
 This request requires no authorization, and is simply used to gain more information about the server and its system for logging in.
 
-The response is formatted as a JSON Dictionary with _ keys. The keys are FILE_UPLOAD (bool), FILE_UPLOAD_LIMIT (int), DUAL_FIELD_LOGIN (bool), TRIPLE_FIELD_SIGNUP (bool), PASSKEY_FIELD_SIGNUP (bool), and INFO (str)
+The response is formatted as a JSON Dictionary with 6 keys. The keys are FILE_UPLOAD (bool), FILE_UPLOAD_LIMIT (int), DUAL_FIELD_LOGIN (bool), TRIPLE_FIELD_SIGNUP (bool), PASSKEY_FIELD_SIGNUP (bool), and INFO (str)
 
 The first key is a Boolean representing if the server has support for uploading files/images/video, the second key is an integer representing the maximum file size in bytes that can be uploaded to the server
 
