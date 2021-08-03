@@ -1,5 +1,55 @@
 # Requests:
 ```
+GET /server_info
+```
+This request requires no authorization, and is simply used to gain more information about the server and its system for logging in.
+
+The response is formatted as a JSON Dictionary with _ keys. The keys are FILE_UPLOAD (bool), FILE_UPLOAD_LIMIT (int), DUAL_FIELD_LOGIN (bool), TRIPLE_FIELD_SIGNUP (bool), PASSKEY_FIELD_SIGNUP (bool), and INFO (str)
+
+The first key is a Boolean representing if the server has support for uploading files/images/video, the second key is an integer representing the maximum file size in bytes that can be uploaded to the server
+
+the third key is a Boolean representing if the server uses a two-field login system (Username and password) or not, the fourth key determines if it has an available signup system for a username, email, and password.
+
+the fifth key determines if the server has a signup for simply an email, username, and passkey
+
+The last key is a string that is shown to the user, it is a message from the server formatted in plain text.
+
+a response would look like this:
+```
+{
+"FILE_UPLOAD":true,
+"FILE_UPLOAD_LIMIT":8000000,
+"DUAL_FIELD_LOGIN":false,
+"TRIPLE_FIELD_SIGNUP":false,
+"PASSKEY_FIELD_SIGNUP":true,
+"INFO":"This is my server!"
+}
+```
+
+```
+GET /dual_field_login
+username: [username]
+password: [passkey]
+```
+If the username and password are authorized, the server responds with a passkey in plain text. this is a temporary passkey to be used with all requests
+
+```
+GET /triple_field_signup
+username: [username]
+password: [password]
+email: [email]
+```
+The server will respond with a message for the user to see in plain text, specifying further signup options or its success/failure
+
+```
+GET /passkey_field_signup
+username: [username]
+passkey: [passkey]
+email: [email]
+```
+The server will respond with a message for the user to see in plain text, specifying further signup options or its success/failure
+
+```
 GET /messages_raw
 passkey: [passkey]
 channel: [channel_id]
@@ -33,6 +83,16 @@ channel: [channel_id]
 ```
 
 If the passkey is authorized, the request content will be added to the messages and sent to all linked chats. If the channel id is specified, it will send to that specific channel, if not, it will send to the default channel.
+
+```
+PUT /file
+passkey: [passkey]
+content-size: [size in bytes]
+
+[file_contents]
+```
+If the passkey is authorized, the server will respond with a useable file link for the client to send in chats, if the file is too large, the server will 
+respond with plain text simply stating `false`
 
 ```
 GET /channels
@@ -71,6 +131,7 @@ GET /message_stream
 passkey: [passkey]
 ```
 if the passkey is authorized, it will return the Server address for a message stream connection. See message stream for more information
+
 
 
 # Message Stream
